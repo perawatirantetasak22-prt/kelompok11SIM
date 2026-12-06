@@ -1,0 +1,1756 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProteksiBersama Asuransi</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f7fa;
+    color: #263849;
+    font-size: 13px;
+}
+
+:root {
+    --navy: #123b60;
+    --blue: #285f87;
+    --border: #dce4eb;
+    --muted: #778899;
+    --light: #edf3f8;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* LOGIN */
+
+#login {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f5f7fa;
+}
+
+.login-box {
+    width: 370px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.login-title {
+    background: var(--navy);
+    color: white;
+    padding: 17px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: .3px;
+}
+
+.login-content {
+    padding: 30px 32px;
+    text-align: center;
+}
+
+.login-content h3 {
+    color: var(--navy);
+    margin-bottom: 23px;
+}
+
+.login-content input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    outline: none;
+}
+
+.login-content button {
+    width: 100%;
+    margin-top: 7px;
+}
+
+.login-footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 20px;
+}
+
+
+.login-description {
+    padding: 20px 25px;
+    background: #ffffff;
+    border-top: 1px solid #dce4eb;
+    color: #536a7d;
+    line-height: 1.7;
+    font-size: 11px;
+}
+
+.login-description h4 {
+    color: #123b60;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.login-description p {
+    margin-bottom: 12px;
+    text-align: justify;
+}
+
+.login-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin: 12px 0;
+}
+
+.login-features div {
+    background: #edf3f8;
+    padding: 9px;
+    border-radius: 4px;
+    color: #244967;
+    font-size: 10px;
+}
+
+.login-access {
+    background: #f3f7fa;
+    border-left: 3px solid #285f87;
+    padding: 10px;
+    margin-top: 12px;
+    font-size: 10px;
+}
+
+.demo-info {
+    background: #eaf5f2;
+    border-left: 4px solid #368b7d;
+    padding: 14px 16px;
+    margin: 15px 25px;
+    border-radius: 6px;
+    color: #356b65;
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+.demo-info strong {
+    color: #286c64;
+    font-size: 14px;
+}
+/* HEADER */
+
+#app {
+    display: none;
+}
+
+.header {
+    height: 57px;
+    background: var(--navy);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+}
+
+.logo {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.logo small {
+    display: block;
+    font-size: 9px;
+    font-weight: normal;
+    margin-top: 3px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+}
+
+.avatar {
+    background: #e2edf6;
+    color: var(--navy);
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+/* SIDEBAR */
+
+.container {
+    display: flex;
+    min-height: calc(100vh - 57px);
+}
+
+.sidebar {
+    width: 205px;
+    flex-shrink: 0;
+    background: #eaf0f6;
+    padding: 22px 12px;
+    border-right: 1px solid var(--border);
+}
+
+.menu-label {
+    font-size: 10px;
+    color: #8495a4;
+    margin: 0 10px 12px;
+    font-weight: bold;
+}
+
+.menu {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
+    color: #536a7d;
+    padding: 12px;
+    margin-bottom: 4px;
+    border-radius: 4px;
+}
+
+.menu:hover,
+.menu.active {
+    background: #d5e4f0;
+    color: var(--navy);
+    font-weight: bold;
+}
+
+.menu span {
+    margin-right: 10px;
+}
+
+/* CONTENT */
+
+.content {
+    flex: 1;
+    min-width: 0;
+    padding: 26px 28px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.page-heading {
+    margin-bottom: 22px;
+}
+
+.page-heading h2 {
+    font-size: 20px;
+    color: var(--navy);
+    margin-bottom: 6px;
+}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 17px;
+    margin-bottom: 17px;
+}
+
+.panel-title {
+    font-weight: bold;
+    color: #244967;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.btn {
+    padding: 9px 15px;
+    border: 1px solid #cbd8e3;
+    background: white;
+    color: #405c72;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+.btn-primary {
+    background: var(--navy);
+    color: white;
+    border-color: var(--navy);
+}
+
+.btn:hover {
+    opacity: .85;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.field {
+    padding: 9px 10px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: white;
+    min-width: 150px;
+    color: #354c60;
+    outline: none;
+}
+
+.search {
+    min-width: 220px;
+}
+
+/* DASHBOARD */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 13px;
+    margin-bottom: 17px;
+}
+
+.stat {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 16px 13px;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.stat-value {
+    font-size: 20px;
+    color: var(--navy);
+    font-weight: bold;
+}
+
+.stat-info {
+    font-size: 10px;
+    color: #91a0ad;
+    margin-top: 8px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 16px;
+}
+
+.chart {
+    height: 210px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    border-bottom: 1px solid var(--border);
+    padding: 15px 15px 0;
+}
+
+.bar-group {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 7px;
+    flex: 1;
+}
+
+.bar {
+    width: 42px;
+    background: #4d8db7;
+    border-radius: 3px 3px 0 0;
+    position: relative;
+}
+
+.bar-label {
+    font-size: 10px;
+    color: var(--muted);
+    padding-bottom: 8px;
+}
+
+.bar-value {
+    position: absolute;
+    top: -19px;
+    width: 100%;
+    text-align: center;
+    font-size: 9px;
+    color: #627b8e;
+}
+
+.grid-two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* TABLE */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+}
+
+th {
+    text-align: left;
+    padding: 12px 10px;
+    background: #edf3f8;
+    color: #405c72;
+    white-space: nowrap;
+}
+
+td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #e8edf2;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 12px;
+    background: #e5f3eb;
+    color: #278057;
+    font-size: 10px;
+}
+
+.status.pending {
+    background: #fff1db;
+    color: #a76b19;
+}
+
+.status.process {
+    background: #e7f0f8;
+    color: #386b92;
+}
+
+/* TAB MANAJEMEN */
+
+.tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    gap: 5px;
+    margin-bottom: 17px;
+}
+
+.tab {
+    border: none;
+    padding: 11px 17px;
+    background: transparent;
+    color: #728496;
+    border-bottom: 2px solid transparent;
+}
+
+.tab.active {
+    color: var(--navy);
+    font-weight: bold;
+    border-bottom-color: var(--navy);
+}
+
+/* FORM */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 11px;
+    color: #607588;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: white;
+}
+
+.form-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 17px;
+}
+
+/* PENGOLAHAN */
+
+.result-note {
+    background: #f3f7fa;
+    border: 1px solid var(--border);
+    padding: 12px;
+    color: #637a8d;
+    font-size: 11px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+}
+
+/* LAPORAN */
+
+.report-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+    margin-bottom: 17px;
+}
+
+.report-card {
+    background: #f5f8fb;
+    border: 1px solid var(--border);
+    padding: 17px;
+    border-radius: 4px;
+}
+
+.report-card small {
+    display: block;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.report-card strong {
+    font-size: 19px;
+    color: var(--navy);
+}
+
+.footer {
+    text-align: center;
+    color: #98a6b1;
+    font-size: 10px;
+    padding: 20px;
+}
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0007;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    z-index: 10;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-box {
+    background: white;
+    width: min(520px, 100%);
+    padding: 23px;
+    border-radius: 6px;
+}
+
+.modal-box h3 {
+    color: var(--navy);
+    margin-bottom: 18px;
+}
+
+.modal-box .form-grid {
+    grid-template-columns: 1fr 1fr;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px) {
+    .stats {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media(max-width:750px) {
+    .container {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        display: flex;
+        overflow-x: auto;
+        padding: 8px;
+    }
+
+    .menu-label {
+        display: none;
+    }
+
+    .menu {
+        white-space: nowrap;
+        width: auto;
+    }
+
+    .content {
+        padding: 18px 12px;
+    }
+
+    .dashboard-grid,
+    .grid-two {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .report-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        padding: 0 12px;
+    }
+}
+
+@media print {
+    .header, .sidebar, .toolbar, .btn, .footer {
+        display: none !important;
+    }
+
+    .content {
+        padding: 0;
+    }
+
+    .page {
+        display: none !important;
+    }
+
+    .page.active {
+        display: block !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HALAMAN 01 LOGIN -->
+
+<section id="login">
+
+    <div class="login-box">
+
+        <div class="login-title">
+            SISTEM INFORMASI TERINTEGRASI
+            <br>
+            PT PROTEKSIBERSAMA ASURANSI
+        </div>
+
+        <div class="login-content">
+
+            <h3>LOGIN</h3>
+
+            <input id="username" placeholder="Username">
+
+            <input id="password" type="password"
+                   placeholder="Password">
+
+            <button class="btn btn-primary"
+                    onclick="login()">
+                Masuk
+            </button>
+    
+<div class="demo-info">
+    <strong>Akun Demo untuk Pengujian</strong><br>
+    Username: <b>admin</b><br>
+    Password: <b>admin123</b>
+</div>
+
+
+            <div class="login-footer">
+                © 2026 ProteksiBersama
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+
+<!-- APLIKASI UTAMA -->
+
+<div id="app">
+
+    <header class="header">
+
+        <div class="logo">
+            PROTEKSIBERSAMA
+            <small>SISTEM INFORMASI TERINTEGRASI</small>
+        </div>
+
+        <div class="profile">
+            <span id="tanggal"></span>
+            <div class="avatar">A</div>
+            <span>Administrator</span>
+            <button class="btn" onclick="logout()">Keluar</button>
+        </div>
+
+    </header>
+
+
+    <div class="container">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="menu-label">MENU UTAMA</div>
+
+            <button class="menu active"
+                    onclick="showPage('dashboard',this)">
+                <span>▦</span> Dashboard
+            </button>
+
+            <button class="menu"
+                    onclick="showPage('manajemen',this)">
+                <span>▤</span> Manajemen Data
+            </button>
+
+            <button class="menu"
+                    onclick="showPage('pengolahan',this)">
+                <span>▥</span> Pengolahan Data
+            </button>
+
+            <button class="menu"
+                    onclick="showPage('laporan',this)">
+                <span>▧</span> Laporan
+            </button>
+
+        </aside>
+
+
+        <main class="content">
+
+
+            <!-- 02 DASHBOARD -->
+
+            <section id="dashboard" class="page active">
+
+                <div class="page-heading">
+                    <h2>Dashboard</h2>
+                    <p>
+                        Ringkasan informasi perusahaan
+                        · Januari–Maret 2026
+                    </p>
+                </div>
+
+
+                <div class="stats">
+
+                    <div class="stat">
+                        <div class="stat-label">Total Nasabah</div>
+                        <div class="stat-value">6</div>
+                        <div class="stat-info">Nasabah terdaftar</div>
+                    </div>
+
+                    <div class="stat">
+                        <div class="stat-label">Total Polis</div>
+                        <div class="stat-value">6</div>
+                        <div class="stat-info">Polis tercatat</div>
+                    </div>
+
+                    <div class="stat">
+                        <div class="stat-label">Premi Masuk</div>
+                        <div class="stat-value">Rp12,3 jt</div>
+                        <div class="stat-info">Total penerimaan premi</div>
+                    </div>
+
+                    <div class="stat">
+                        <div class="stat-label">Komisi Agen</div>
+                        <div class="stat-value">Rp1,23 jt</div>
+                        <div class="stat-info">Total komisi agen</div>
+                    </div>
+
+                    <div class="stat">
+                        <div class="stat-label">Klaim Dibayar</div>
+                        <div class="stat-value">Rp3,7 jt</div>
+                        <div class="stat-info">Total klaim dibayar</div>
+                    </div>
+
+                </div>
+
+
+                <div class="dashboard-grid">
+
+                    <div class="panel">
+
+                        <div class="panel-title">
+                            Penerimaan Premi per Bulan
+                        </div>
+
+                        <div class="chart">
+
+                            <div class="bar-group">
+                                <div class="bar"
+                                     style="height:84px">
+                                    <span class="bar-value">
+                                        Rp3,8M
+                                    </span>
+                                </div>
+                                <span class="bar-label">Jan</span>
+                            </div>
+
+                            <div class="bar-group">
+                                <div class="bar"
+                                     style="height:100px">
+                                    <span class="bar-value">
+                                        Rp4,4M
+                                    </span>
+                                </div>
+                                <span class="bar-label">Feb</span>
+                            </div>
+
+                            <div class="bar-group">
+                                <div class="bar"
+                                     style="height:93px">
+                                    <span class="bar-value">
+                                        Rp4,1M
+                                    </span>
+                                </div>
+                                <span class="bar-label">Mar</span>
+                            </div>
+
+                        </div>
+
+                        <p style="font-size:10px;color:#8193a2;margin-top:12px">
+                            ■ Penerimaan premi (Rupiah)
+                        </p>
+
+                    </div>
+
+
+                    <div class="panel">
+
+                        <div class="panel-title">
+                            Status Klaim
+                        </div>
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Status Klaim</th>
+                                    <th>Jumlah</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <span class="status">
+                                            Telah dibayar
+                                        </span>
+                                    </td>
+                                    <td>2</td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <span class="status pending">
+                                            Dalam proses
+                                        </span>
+                                    </td>
+                                    <td>1</td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <span class="status process">
+                                            Diajukan
+                                        </span>
+                                    </td>
+                                    <td>1</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- 03 MANAJEMEN DATA -->
+
+            <section id="manajemen" class="page">
+
+                <div class="page-heading">
+                    <h2>Manajemen Data</h2>
+                    <p>
+                        Pengelolaan data nasabah, agen,
+                        produk dan polis
+                    </p>
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="tabs">
+
+                        <button class="tab active"
+                                onclick="changeTab('Nasabah',this)">
+                            Nasabah
+                        </button>
+
+                        <button class="tab"
+                                onclick="changeTab('Agen',this)">
+                            Agen
+                        </button>
+
+                        <button class="tab"
+                                onclick="changeTab('Produk',this)">
+                            Produk
+                        </button>
+
+                        <button class="tab"
+                                onclick="changeTab('Polis',this)">
+                            Polis
+                        </button>
+
+                    </div>
+
+
+                    <div class="toolbar">
+
+                        <input id="cari"
+                               class="field search"
+                               placeholder="Cari data..."
+                               oninput="renderTable()">
+
+                        <button class="btn btn-primary"
+                                onclick="openModal()">
+                            + Tambah Data
+                        </button>
+
+                    </div>
+
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead id="headTable"></thead>
+
+                            <tbody id="bodyTable"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- 04 PENGOLAHAN DATA -->
+
+            <section id="pengolahan" class="page">
+
+                <div class="page-heading">
+                    <h2>Pengolahan Data</h2>
+                    <p>
+                        Pengolahan dan analisis data perusahaan
+                    </p>
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-title">
+                        Parameter Pengolahan Data
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Jenis Pengolahan Data</label>
+                            <select id="jenisAnalisis">
+                                <option>Produktivitas Agen</option>
+                                <option>Penerimaan Premi</option>
+                                <option>Data Klaim</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Periode Awal</label>
+                            <input type="month"
+                                   id="periodeAwal"
+                                   value="2026-01">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Periode Akhir</label>
+                            <input type="month"
+                                   id="periodeAkhir"
+                                   value="2026-03">
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="btn"
+                                onclick="resetAnalysis()">
+                            Reset
+                        </button>
+
+                        <button class="btn btn-primary"
+                                onclick="processData()">
+                            Proses Data
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-title" id="hasilJudul">
+                        Hasil Pengolahan Data
+                    </div>
+
+                    <div class="result-note" id="hasilInfo">
+                        Hasil analisis produktivitas agen
+                        periode Januari–Maret 2026.
+                    </div>
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead id="hasilHead">
+                                <tr>
+                                    <th>Nama Agen</th>
+                                    <th>Jumlah Polis</th>
+                                    <th>Premi Terkumpul</th>
+                                    <th>Komisi</th>
+                                    <th>Keterangan</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="hasilBody">
+
+                                <tr>
+                                    <td>Andi</td>
+                                    <td>3</td>
+                                    <td>Rp5.000.000</td>
+                                    <td>Rp500.000</td>
+                                    <td>
+                                        <span class="status">Baik</span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Budi</td>
+                                    <td>2</td>
+                                    <td>Rp4.300.000</td>
+                                    <td>Rp430.000</td>
+                                    <td>
+                                        <span class="status">Baik</span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Citra</td>
+                                    <td>1</td>
+                                    <td>Rp3.000.000</td>
+                                    <td>Rp300.000</td>
+                                    <td>
+                                        <span class="status process">Cukup</span>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- 05 LAPORAN -->
+
+            <section id="laporan" class="page">
+
+                <div class="page-heading">
+                    <h2>Laporan Keuangan dan Klaim</h2>
+                    <p>
+                        Informasi laporan keuangan perusahaan
+                        dan pembayaran klaim
+                    </p>
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-title">
+                        Filter Laporan
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Jenis Laporan</label>
+                            <select id="jenisLaporan">
+                                <option>Ringkasan Keuangan</option>
+                                <option>Penerimaan Premi</option>
+                                <option>Komisi Agen</option>
+                                <option>Pembayaran Klaim</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Periode</label>
+                            <input type="month"
+                                   id="periodeLaporan"
+                                   value="2026-03">
+                        </div>
+
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <button class="btn btn-primary"
+                                    onclick="showReport()">
+                                Tampilkan Laporan
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-title" id="judulLaporan">
+                        Ringkasan Keuangan
+                    </div>
+
+
+                    <div class="report-summary">
+
+                        <div class="report-card">
+                            <small>Penerimaan Premi</small>
+                            <strong>Rp12.300.000</strong>
+                        </div>
+
+                        <div class="report-card">
+                            <small>Komisi Agen</small>
+                            <strong>Rp1.230.000</strong>
+                        </div>
+
+                        <div class="report-card">
+                            <small>Klaim Dibayar</small>
+                            <strong>Rp3.700.000</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="panel-title">
+                        Rincian Keuangan
+                    </div>
+
+                    <div class="table-wrap">
+
+                        <table id="reportTable">
+
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Uraian</th>
+                                    <th>Jumlah</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>1</td>
+                                    <td>Penerimaan Premi</td>
+                                    <td>Rp12.300.000</td>
+                                </tr>
+
+                                <tr>
+                                    <td>2</td>
+                                    <td>Komisi Agen</td>
+                                    <td>Rp1.230.000</td>
+                                </tr>
+
+                                <tr>
+                                    <td>3</td>
+                                    <td>Klaim Dibayar</td>
+                                    <td>Rp3.700.000</td>
+                                </tr>
+
+                                <tr>
+                                    <td colspan="2">
+                                        <strong>Saldo setelah komisi dan klaim</strong>
+                                    </td>
+                                    <td>
+                                        <strong>Rp7.370.000</strong>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="btn"
+                                onclick="window.print()">
+                            Cetak Laporan
+                        </button>
+
+                        <button class="btn btn-primary"
+                                onclick="downloadCSV()">
+                            Unduh Laporan
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <div class="footer">
+                © 2026 ProteksiBersama Asuransi
+                · Sistem Informasi Terintegrasi
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<!-- MODAL TAMBAH DATA -->
+
+<div class="modal" id="modal">
+
+    <div class="modal-box">
+
+        <h3>Tambah Data <span id="modalJenis">Nasabah</span></h3>
+
+        <form id="dataForm">
+
+            <div class="form-grid" id="modalFields"></div>
+
+            <div class="form-actions">
+
+                <button type="button" class="btn"
+                        onclick="closeModal()">
+                    Batal
+                </button>
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    Simpan Data
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// DATA SIMULASI
+
+const database = {
+
+    Nasabah: [
+        ['N001','Ahmad Fauzi','Makassar','081234567890','Aktif'],
+        ['N002','Siti Rahma','Bandung','081298765432','Aktif'],
+        ['N003','Rizky P.','Jakarta','081355566677','Aktif'],
+        ['N004','Dewi Lestari','Palopo','081244455566','Aktif'],
+        ['N005','Andi Saputra','Makassar','081211122233','Aktif'],
+        ['N006','Nur Aisyah','Palopo','081299988877','Aktif']
+    ],
+
+    Agen: [
+        ['A001','Andi','Makassar','3','Rp500.000'],
+        ['A002','Budi','Bandung','2','Rp430.000'],
+        ['A003','Citra','Jakarta','1','Rp300.000']
+    ],
+
+    Produk: [
+        ['P001','Asuransi Jiwa','Perlindungan Jiwa','Rp150.000','Aktif'],
+        ['P002','Asuransi Kesehatan','Perlindungan Kesehatan','Rp200.000','Aktif'],
+        ['P003','Asuransi Kendaraan','Perlindungan Kendaraan','Rp175.000','Aktif']
+    ],
+
+    Polis: [
+        ['PL001','Ahmad Fauzi','Asuransi Jiwa','Andi','Aktif'],
+        ['PL002','Siti Rahma','Asuransi Kesehatan','Budi','Aktif'],
+        ['PL003','Rizky P.','Asuransi Kendaraan','Citra','Aktif'],
+        ['PL004','Dewi Lestari','Asuransi Jiwa','Andi','Aktif'],
+        ['PL005','Andi Saputra','Asuransi Kesehatan','Budi','Aktif'],
+        ['PL006','Nur Aisyah','Asuransi Jiwa','Citra','Aktif']
+    ]
+
+};
+
+
+// KOLOM TABEL
+
+const columns = {
+
+    Nasabah: [
+        'ID Nasabah','Nama Nasabah','Kota','No. Telepon','Status'
+    ],
+
+    Agen: [
+        'ID Agen','Nama Agen','Wilayah','Jumlah Polis','Komisi'
+    ],
+
+    Produk: [
+        'ID Produk','Nama Produk','Keterangan','Premi/Bulan','Status'
+    ],
+
+    Polis: [
+        'No. Polis','Nama Nasabah','Produk','Agen','Status'
+    ]
+
+};
+
+const placeholders = {
+    Nasabah: ['ID Nasabah','Nama Nasabah','Kota','No. Telepon','Status'],
+    Agen: ['ID Agen','Nama Agen','Wilayah','Jumlah Polis','Komisi'],
+    Produk: ['ID Produk','Nama Produk','Keterangan','Premi/Bulan','Status'],
+    Polis: ['No. Polis','Nama Nasabah','Produk','Agen','Status']
+};
+
+let currentTab = 'Nasabah';
+
+
+// LOGIN
+
+function login() {
+
+    const u = document.getElementById('username').value;
+    const p = document.getElementById('password').value;
+
+    if (u === 'admin' && p === 'admin123') {
+
+        document.getElementById('login').style.display = 'none';
+        document.getElementById('app').style.display = 'block';
+
+    } else {
+
+        alert('Username atau password salah!');
+
+    }
+
+}
+
+function logout() {
+
+    document.getElementById('app').style.display = 'none';
+    document.getElementById('login').style.display = 'flex';
+
+}
+
+
+// NAVIGASI
+
+function showPage(id, btn) {
+
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+
+    document.querySelectorAll('.menu').forEach(menu => {
+        menu.classList.remove('active');
+    });
+
+    btn.classList.add('active');
+
+}
+
+
+// MANAJEMEN DATA
+
+function changeTab(tab, btn) {
+
+    currentTab = tab;
+
+    document.querySelectorAll('.tab').forEach(t => {
+        t.classList.remove('active');
+    });
+
+    btn.classList.add('active');
+
+    document.getElementById('cari').value = '';
+
+    renderTable();
+
+}
+
+
+function renderTable() {
+
+    const search = document.getElementById('cari')
+        .value.toLowerCase();
+
+    const filtered = database[currentTab].filter(row =>
+        row.join(' ').toLowerCase().includes(search)
+    );
+
+    document.getElementById('headTable').innerHTML =
+        '<tr>' +
+        columns[currentTab].map(c => `<th>${c}</th>`).join('') +
+        '<th>Aksi</th></tr>';
+
+    document.getElementById('bodyTable').innerHTML =
+        filtered.map(row => {
+
+            const index = database[currentTab].indexOf(row);
+
+            return `
+            <tr>
+                ${row.map(value => `<td>${escapeHTML(value)}</td>`).join('')}
+                <td>
+                    <button class="btn" onclick="editData(${index})">Edit</button>
+                    <button class="btn" onclick="deleteData(${index})">Hapus</button>
+                </td>
+            </tr>
+            `;
+
+        }).join('') || `
+            <tr>
+                <td colspan="7" style="text-align:center">
+                    Data tidak ditemukan
+                </td>
+            </tr>
+        `;
+
+}
+
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        '&':'&amp;',
+        '<':'&lt;',
+        '>':'&gt;',
+        '"':'&quot;',
+        "'":'&#39;'
+    })[char]);
+}
+
+
+// TAMBAH DATA
+
+function openModal() {
+
+    document.getElementById('modalJenis').textContent = currentTab;
+
+    document.getElementById('modalFields').innerHTML =
+        placeholders[currentTab].map((field, i) => `
+            <div class="form-group">
+                <label>${field}</label>
+                <input name="field${i}" placeholder="Masukkan ${field}" required>
+            </div>
+        `).join('');
+
+    document.getElementById('modal').classList.add('show');
+
+}
+
+
+function closeModal() {
+    document.getElementById('modal').classList.remove('show');
+}
+
+
+document.getElementById('dataForm').addEventListener('submit', function(e) {
+
+    e.preventDefault();
+
+    const values = Array.from(
+        this.querySelectorAll('input')
+    ).map(input => input.value.trim());
+
+    database[currentTab].push(values);
+
+    closeModal();
+
+    this.reset();
+
+    renderTable();
+
+    alert('Data berhasil ditambahkan!');
+
+});
+
+
+// EDIT DATA
+
+function editData(index) {
+
+    const oldData = database[currentTab][index];
+
+    const newData = oldData.map((value, i) => {
+
+        return prompt(
+            'Ubah ' + columns[currentTab][i],
+            value
+        );
+
+    });
+
+    if (newData.some(value => value === null)) return;
+
+    database[currentTab][index] = newData;
+
+    renderTable();
+
+}
+
+
+// HAPUS DATA
+
+function deleteData(index) {
+
+    if (confirm('Apakah kamu yakin ingin menghapus data ini?')) {
+
+        database[currentTab].splice(index, 1);
+
+        renderTable();
+
+    }
+
+}
+
+
+// PENGOLAHAN DATA
+
+function processData() {
+
+    const jenis = document.getElementById('jenisAnalisis').value;
+
+    const awal = document.getElementById('periodeAwal').value;
+
+    const akhir = document.getElementById('periodeAkhir').value;
+
+    if (awal > akhir) {
+        alert('Periode awal tidak boleh melebihi periode akhir.');
+        return;
+    }
+
+    let head = '';
+    let rows = '';
+
+    if (jenis === 'Produktivitas Agen') {
+
+        head = `
+            <tr>
+                <th>Nama Agen</th>
+                <th>Jumlah Polis</th>
+                <th>Premi Terkumpul</th>
+                <th>Komisi</th>
+                <th>Keterangan</th>
+            </tr>
+        `;
+
+        rows = `
+            <tr><td>Andi</td><td>3</td><td>Rp5.000.000</td><td>Rp500.000</td><td>Baik</td></tr>
+            <tr><td>Budi</td><td>2</td><td>Rp4.300.000</td><td>Rp430.000</td><td>Baik</td></tr>
+            <tr><td>Citra</td><td>1</td><td>Rp3.000.000</td><td>Rp300.000</td><td>Cukup</td></tr>
+        `;
+
+    } else if (jenis === 'Penerimaan Premi') {
+
+        head = `
+            <tr>
+                <th>Bulan</th>
+                <th>Jumlah Transaksi</th>
+                <th>Total Premi</th>
+                <th>Keterangan</th>
+            </tr>
+        `;
+
+        rows = `
+            <tr><td>Januari</td><td>2</td><td>Rp3.800.000</td><td>Tercatat</td></tr>
+            <tr><td>Februari</td><td>2</td><td>Rp4.400.000</td><td>Tercatat</td></tr>
+            <tr><td>Maret</td><td>2</td><td>Rp4.100.000</td><td>Tercatat</td></tr>
+        `;
+
+    } else {
+
+        head = `
+            <tr>
+                <th>No. Klaim</th>
+                <th>Nama Nasabah</th>
+                <th>Nilai Klaim</th>
+                <th>Status</th>
+            </tr>
+        `;
+
+        rows = `
+            <tr><td>K001</td><td>Ahmad Fauzi</td><td>Rp1.500.000</td><td>Dibayar</td></tr>
+            <tr><td>K002</td><td>Siti Rahma</td><td>Rp2.200.000</td><td>Dibayar</td></tr>
+            <tr><td>K003</td><td>Rizky P.</td><td>Rp1.000.000</td><td>Proses</td></tr>
+        `;
+
+    }
+
+    document.getElementById('hasilJudul').textContent =
+        'Hasil Pengolahan ' + jenis;
+
+    document.getElementById('hasilInfo').textContent =
+        'Periode pengolahan: ' + awal + ' sampai ' + akhir;
+
+    document.getElementById('hasilHead').innerHTML = head;
+
+    document.getElementById('hasilBody').innerHTML = rows;
+
+    alert('Pengolahan data berhasil ditampilkan.');
+
+}
+
+
+function resetAnalysis() {
+
+    document.getElementById('jenisAnalisis').value =
+        'Produktivitas Agen';
+
+    document.getElementById('periodeAwal').value = '2026-01';
+
+    document.getElementById('periodeAkhir').value = '2026-03';
+
+}
+
+
+// LAPORAN
+
+function showReport() {
+
+    const jenis = document.getElementById('jenisLaporan').value;
+
+    const periode = document.getElementById('periodeLaporan').value;
+
+    document.getElementById('judulLaporan').textContent =
+        jenis + ' · ' + periode;
+
+}
+
+
+// DOWNLOAD CSV
+
+function downloadCSV() {
+
+    const rows = [
+        ['No','Uraian','Jumlah'],
+        ['1','Penerimaan Premi','12300000'],
+        ['2','Komisi Agen','1230000'],
+        ['3','Klaim Dibayar','3700000'],
+        ['4','Saldo','7370000']
+    ];
+
+    const csv = rows.map(row =>
+        row.map(value => `"${value}"`).join(',')
+    ).join('\n');
+
+    const blob = new Blob(
+        ['\ufeff' + csv],
+        {type:'text/csv;charset=utf-8;'}
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+
+    a.href = url;
+    a.download = 'Laporan_ProteksiBersama.csv';
+    a.click();
+
+    URL.revokeObjectURL(url);
+
+}
+
+
+// TANGGAL
+
+document.getElementById('tanggal').textContent =
+    new Date().toLocaleDateString('id-ID', {
+        day:'numeric',
+        month:'long',
+        year:'numeric'
+    });
+
+
+// TABEL PERTAMA
+
+renderTable();
+
+</script>
+
+</body>
+</html>
